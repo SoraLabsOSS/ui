@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import type { SVGMotionProps, Variants } from "motion/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface CopyProps extends Omit<SVGMotionProps<SVGSVGElement>, "animate"> {
   /**
@@ -74,7 +74,15 @@ function Copy({
   ...props
 }: CopyProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const reducedMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  // Keep the first client render identical to the server render; motion
+  // preference is only known after mount.
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  const reducedMotion = mounted && Boolean(prefersReducedMotion);
 
   const isTriggered =
     (copied === undefined ? animate : copied) || (animateOnHover && isHovered);
