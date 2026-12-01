@@ -1,0 +1,102 @@
+---
+title: Liquid Metal Button
+description: A button with liquid chrome clipped to its rounded shape and an optional magnetic pointer response, built with typed props instead of data attributes.
+author:
+  name: Axyl
+  url: https://github.com/Axyl1410
+---
+
+<ComponentPreview
+  name="demo-liquid-metal-button"
+  description="Chrome button with live shader and magnetic settings."
+/>
+
+## Installation
+
+<ComponentInstallation name="liquid-metal-button" />
+
+## Usage
+
+```tsx
+import { LiquidMetalButton } from "@/components/sora-ui/primitives/buttons/liquid-metal-button";
+
+export function ContactForm() {
+  return <LiquidMetalButton type="submit">Send</LiquidMetalButton>;
+}
+```
+
+The chrome is rendered once into an off-screen WebGL2 surface, then copied into a canvas clipped to the button's border radius. Every shader parameter is a typed prop; no `data-*` attributes are needed. `magnetic` controls how far the button follows the pointer and can be set to `0` to turn that off. Reduced-motion users get a static surface with no magnetic movement.
+
+For the full-bleed version of the same shader, see [Liquid Metal Background](/motion/liquid-metal-background).
+
+## Props
+
+<TypeTable
+  type={{
+    repetition: {
+      description: "Number of chrome stripes across the surface.",
+      type: "number",
+      default: "1.7",
+    },
+    softness: {
+      description: "Softness of the stripe transitions.",
+      type: "number",
+      default: "0.1",
+    },
+    distortion: {
+      description: "Distortion strength applied to the shape edges.",
+      type: "number",
+      default: "0.1",
+    },
+    contour: {
+      description: "Edge hardness and stripe warping, from 0 to 1.",
+      type: "number",
+      default: "0.5",
+    },
+    angle: {
+      description: "Angle of the chrome stripes, in degrees.",
+      type: "number",
+      default: "80",
+    },
+    shiftRed: {
+      description: "Red-channel color dispersion.",
+      type: "number",
+      default: "0.35",
+    },
+    shiftBlue: {
+      description: "Blue-channel color dispersion.",
+      type: "number",
+      default: "0.35",
+    },
+    colorBack: {
+      description:
+        "Backdrop color underneath the chrome, as a hex string with alpha.",
+      type: "string",
+      default: '"#00000000"',
+    },
+    colorTint: {
+      description:
+        "Tint color blended over the chrome, as a hex string with alpha.",
+      type: "string",
+      default: '"#ffffffff"',
+    },
+    magnetic: {
+      description:
+        "How far the button follows the pointer. Set to 0 to disable.",
+      type: "number",
+      default: "0.15",
+    },
+    className: {
+      description: "Additional CSS classes for the button.",
+      type: "string",
+    },
+    ref: {
+      description: "Forwarded ref to the underlying button element.",
+      type: "Ref<HTMLButtonElement>",
+    },
+  }}
+/>
+
+## Credits
+
+<ComponentCredits name="liquid-metal-button" />

@@ -439,6 +439,82 @@
       ]
     },
     {
+      "name": "liquid-metal-button",
+      "type": "registry:ui",
+      "title": "Liquid Metal Button",
+      "description": "A button with a liquid chrome surface clipped to its rounded shape and an optional magnetic pointer response.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils", "@soralabs/liquid-metal-background"],
+      "files": [
+        {
+          "path": "registry/primitives/buttons/liquid-metal-button/index.tsx",
+          "type": "registry:ui",
+          "target": "components/sora-ui/primitives/buttons/liquid-metal-button.tsx"
+        },
+        {
+          "path": "registry/primitives/buttons/liquid-metal-button/defs.ts",
+          "type": "registry:lib",
+          "target": "components/sora-ui/primitives/buttons/liquid-metal-button/defs.ts"
+        },
+        {
+          "path": "registry/primitives/buttons/liquid-metal-button/metal-runtime.ts",
+          "type": "registry:lib",
+          "target": "components/sora-ui/primitives/buttons/liquid-metal-button/metal-runtime.ts"
+        }
+      ],
+      "meta": {
+        "demoProps": {
+          "LiquidMetalButton": {
+            "children": {
+              "value": "Send"
+            },
+            "magnetic": {
+              "value": 0.15,
+              "min": 0,
+              "max": 0.5,
+              "step": 0.01
+            },
+            "repetition": {
+              "value": 1.7,
+              "min": 0.5,
+              "max": 6,
+              "step": 0.1
+            },
+            "softness": {
+              "value": 0.1,
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "distortion": {
+              "value": 0.1,
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "contour": {
+              "value": 0.5,
+              "min": 0,
+              "max": 1,
+              "step": 0.01
+            },
+            "angle": {
+              "value": 80,
+              "min": 0,
+              "max": 180,
+              "step": 1
+            }
+          }
+        },
+        "inspiration": {
+          "type": "reimplemented",
+          "label": "Adam Perlis",
+          "url": "https://adamperlis.com/",
+          "stack": "React, Motion and WebGL2"
+        }
+      }
+    },
+    {
       "name": "particle-hover-button",
       "type": "registry:ui",
       "title": "Particle Hover Button",

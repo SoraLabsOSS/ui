@@ -989,6 +989,94 @@ export const index: Record<string, any> = {
     })(),
     command: "@soralabs/lib-scroll-trigger-utils",
   },
+  "liquid-metal-button": {
+    name: "liquid-metal-button",
+    description:
+      "A button with a liquid chrome surface clipped to its rounded shape and an optional magnetic pointer response.",
+    type: "registry:ui",
+    dependencies: ["motion"],
+    devDependencies: undefined,
+    registryDependencies: ["utils", "@soralabs/liquid-metal-background"],
+    files: [
+      {
+        path: "registry/primitives/buttons/liquid-metal-button/index.tsx",
+        type: "registry:ui",
+        target: "components/sora-ui/primitives/buttons/liquid-metal-button.tsx",
+      },
+      {
+        path: "registry/primitives/buttons/liquid-metal-button/defs.ts",
+        type: "registry:lib",
+        target:
+          "components/sora-ui/primitives/buttons/liquid-metal-button/defs.ts",
+      },
+      {
+        path: "registry/primitives/buttons/liquid-metal-button/metal-runtime.ts",
+        type: "registry:lib",
+        target:
+          "components/sora-ui/primitives/buttons/liquid-metal-button/metal-runtime.ts",
+      },
+    ],
+    fileGroups: null,
+    hasSource: true,
+    keywords: [],
+    releaseDate: null,
+    inspiration: {
+      type: "reimplemented",
+      label: "Adam Perlis",
+      url: "https://adamperlis.com/",
+      stack: "React, Motion and WebGL2",
+    },
+    component: (function component() {
+      const LazyComp = React.lazy(async () => {
+        const mod =
+          await import("@/registry/demo/primitives/buttons/liquid-metal-button/index.tsx");
+        const demoProps = {
+          LiquidMetalButton: {
+            children: { value: "Send" },
+            magnetic: { value: 0.15, min: 0, max: 0.5, step: 0.01 },
+            repetition: { value: 1.7, min: 0.5, max: 6, step: 0.1 },
+            softness: { value: 0.1, min: 0, max: 1, step: 0.01 },
+            distortion: { value: 0.1, min: 0, max: 1, step: 0.01 },
+            contour: { value: 0.5, min: 0, max: 1, step: 0.01 },
+            angle: { value: 80, min: 0, max: 180, step: 1 },
+          },
+        };
+        const demoExportName = Object.keys(demoProps)[0];
+        const pascalExportName = Object.keys(mod).find(
+          (key) => typeof mod[key] === "function" && PASCAL_CASE_RE.test(key)
+        );
+        const functionExportName = Object.keys(mod).find(
+          (key) => typeof mod[key] === "function"
+        );
+        const Comp =
+          mod.default ||
+          (demoExportName ? mod[demoExportName] : undefined) ||
+          (pascalExportName ? mod[pascalExportName] : undefined) ||
+          (functionExportName ? mod[functionExportName] : undefined);
+        if (mod.animations) {
+          (LazyComp as any).animations = mod.animations;
+        }
+        if (mod.supportedStaticAnimations) {
+          (LazyComp as any).supportedStaticAnimations =
+            mod.supportedStaticAnimations;
+        }
+        return { default: Comp };
+      });
+      LazyComp.demoProps = {
+        LiquidMetalButton: {
+          children: { value: "Send" },
+          magnetic: { value: 0.15, min: 0, max: 0.5, step: 0.01 },
+          repetition: { value: 1.7, min: 0.5, max: 6, step: 0.1 },
+          softness: { value: 0.1, min: 0, max: 1, step: 0.01 },
+          distortion: { value: 0.1, min: 0, max: 1, step: 0.01 },
+          contour: { value: 0.5, min: 0, max: 1, step: 0.01 },
+          angle: { value: 80, min: 0, max: 180, step: 1 },
+        },
+      };
+      return LazyComp;
+    })(),
+    command: "@soralabs/liquid-metal-button",
+  },
   "particle-hover-button": {
     name: "particle-hover-button",
     description:
@@ -5254,6 +5342,75 @@ export const index: Record<string, any> = {
       return LazyComp;
     })(),
     command: "@soralabs/demo-tilt-slide-transition",
+  },
+  "demo-liquid-metal-button": {
+    name: "demo-liquid-metal-button",
+    description: "Interactive chrome button demo with magnetic hover.",
+    type: "registry:ui",
+    dependencies: undefined,
+    devDependencies: undefined,
+    registryDependencies: ["@soralabs/liquid-metal-button"],
+    files: [
+      {
+        path: "registry/demo/primitives/buttons/liquid-metal-button/index.tsx",
+        type: "registry:ui",
+        target:
+          "components/sora-ui/demo/primitives/buttons/liquid-metal-button.tsx",
+      },
+    ],
+    fileGroups: null,
+    hasSource: true,
+    keywords: [],
+    releaseDate: null,
+    inspiration: null,
+    component: (function component() {
+      const LazyComp = React.lazy(async () => {
+        const mod =
+          await import("@/registry/demo/primitives/buttons/liquid-metal-button/index.tsx");
+        const demoProps = {
+          LiquidMetalButtonDemo: {
+            magnetic: { value: 0.15, min: 0, max: 0.5, step: 0.01 },
+            repetition: { value: 1.7, min: 0.5, max: 6, step: 0.1 },
+            softness: { value: 0.1, min: 0, max: 1, step: 0.01 },
+            distortion: { value: 0.1, min: 0, max: 1, step: 0.01 },
+            contour: { value: 0.5, min: 0, max: 1, step: 0.01 },
+            angle: { value: 80, min: 0, max: 180, step: 1 },
+          },
+        };
+        const demoExportName = Object.keys(demoProps)[0];
+        const pascalExportName = Object.keys(mod).find(
+          (key) => typeof mod[key] === "function" && PASCAL_CASE_RE.test(key)
+        );
+        const functionExportName = Object.keys(mod).find(
+          (key) => typeof mod[key] === "function"
+        );
+        const Comp =
+          mod.default ||
+          (demoExportName ? mod[demoExportName] : undefined) ||
+          (pascalExportName ? mod[pascalExportName] : undefined) ||
+          (functionExportName ? mod[functionExportName] : undefined);
+        if (mod.animations) {
+          (LazyComp as any).animations = mod.animations;
+        }
+        if (mod.supportedStaticAnimations) {
+          (LazyComp as any).supportedStaticAnimations =
+            mod.supportedStaticAnimations;
+        }
+        return { default: Comp };
+      });
+      LazyComp.demoProps = {
+        LiquidMetalButtonDemo: {
+          magnetic: { value: 0.15, min: 0, max: 0.5, step: 0.01 },
+          repetition: { value: 1.7, min: 0.5, max: 6, step: 0.1 },
+          softness: { value: 0.1, min: 0, max: 1, step: 0.01 },
+          distortion: { value: 0.1, min: 0, max: 1, step: 0.01 },
+          contour: { value: 0.5, min: 0, max: 1, step: 0.01 },
+          angle: { value: 80, min: 0, max: 180, step: 1 },
+        },
+      };
+      return LazyComp;
+    })(),
+    command: "@soralabs/demo-liquid-metal-button",
   },
   "demo-particle-hover-button": {
     name: "demo-particle-hover-button",
