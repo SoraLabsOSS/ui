@@ -7,7 +7,7 @@ import {
 import { cn } from "@workspace/ui/lib/utils";
 import { LayoutGroup } from "motion/react";
 import type * as React from "react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import {
   DocsShellEffectsProvider,
@@ -27,16 +27,44 @@ export function DocsShellContent({
   viewportClassName?: string;
 }) {
   const { containerRef } = useDocsShellHover();
+  const viewportRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) {
+      return;
+    }
+
+    const updateFades = () => {
+      viewport.dataset.fadeTop = String(viewport.scrollTop > 0);
+      viewport.dataset.fadeBottom = String(
+        viewport.scrollTop + viewport.clientHeight < viewport.scrollHeight - 1
+      );
+    };
+
+    updateFades();
+    viewport.addEventListener("scroll", updateFades, { passive: true });
+    const observer = new ResizeObserver(updateFades);
+    observer.observe(viewport);
+    if (viewport.firstElementChild) {
+      observer.observe(viewport.firstElementChild);
+    }
+
+    return () => {
+      viewport.removeEventListener("scroll", updateFades);
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <ScrollArea className={cn("min-h-0 flex-1", className)} type="scroll">
       <ScrollViewport
         {...{ [DOCS_SIDEBAR_SCROLL_VIEWPORT_ATTR]: "" }}
-        className={cn("overscroll-y-contain p-4 pt-0", viewportClassName)}
-        style={{
-          maskImage:
-            "linear-gradient(to bottom, transparent, white 12px, white calc(100% - 12px), transparent)",
-        }}
+        className={cn(
+          "docs-sidebar-fade overscroll-y-contain p-4 pt-0",
+          viewportClassName
+        )}
+        ref={viewportRef}
       >
         <div className="relative px-1" ref={containerRef}>
           <DocsShellHoverHighlight />

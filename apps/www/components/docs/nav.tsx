@@ -19,7 +19,7 @@ import { useSidebar } from "fumadocs-ui/provider";
 import { ArrowUpRight, Bookmark, Menu, User2 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import { AskAiNavTrigger } from "@/components/ai/ask-ai-nav-trigger";
 import {
@@ -287,9 +287,22 @@ export const Nav = ({ primitivesUrl, uiUrl }: NavProps) => {
   const authNavPending = useAuthNavPending();
   const { loginDialog, openLoginDialog } = useBookmarkLoginDialog();
   const libraryItems = LIBRARY_NAV_ITEMS(primitivesUrl, uiUrl);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 0);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   return (
-    <Navbar className="border-border/40 bg-background/80 z-30 h-14 border-b px-(--fd-layout-offset) backdrop-blur-md transition-colors md:h-17">
+    <Navbar
+      className={cn(
+        "bg-background/80 z-30 h-14 border-b px-(--fd-layout-offset) backdrop-blur-md transition-colors md:h-17",
+        scrolled ? "border-border/40" : "border-transparent"
+      )}
+    >
       <div className="relative z-10 mx-auto flex h-full w-full max-w-(--fd-layout-width) items-center gap-3 px-3 md:px-5">
         <Link
           className={buttonVariants({

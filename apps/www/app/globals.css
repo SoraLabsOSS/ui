@@ -15,6 +15,46 @@
 
 @source "../node_modules/fumadocs-ui/dist/**/*.js";
 
+@property --docs-sidebar-fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --docs-sidebar-fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.docs-sidebar-fade {
+  --docs-sidebar-fade-size: 40px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black var(--docs-sidebar-fade-top),
+    black calc(100% - var(--docs-sidebar-fade-bottom)),
+    transparent 100%
+  );
+  transition:
+    --docs-sidebar-fade-top 150ms ease,
+    --docs-sidebar-fade-bottom 150ms ease;
+}
+
+.docs-sidebar-fade[data-fade-top="true"] {
+  --docs-sidebar-fade-top: var(--docs-sidebar-fade-size);
+}
+
+.docs-sidebar-fade[data-fade-bottom="true"] {
+  --docs-sidebar-fade-bottom: var(--docs-sidebar-fade-size);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-sidebar-fade {
+    transition: none;
+  }
+}
+
 :root {
   --card: oklch(1 0 0);
 
