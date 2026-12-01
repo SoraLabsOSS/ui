@@ -128,6 +128,10 @@ export const LiquidMetalBackground = ({
       return;
     }
     let renderer: LiquidMetalRenderer | null = null;
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      setUnsupported(true);
+    };
     try {
       renderer = new LiquidMetalRenderer(
         container,
@@ -135,12 +139,18 @@ export const LiquidMetalBackground = ({
         createUniforms(optionsRef.current),
         reduceMotion ? 0 : speedRef.current
       );
+      renderer
+        .getCanvas()
+        .addEventListener("webglcontextlost", handleContextLost);
       rendererRef.current = renderer;
     } catch {
       container.querySelector("canvas")?.remove();
       setUnsupported(true);
     }
     return () => {
+      renderer
+        ?.getCanvas()
+        .removeEventListener("webglcontextlost", handleContextLost);
       renderer?.dispose();
       rendererRef.current = null;
     };

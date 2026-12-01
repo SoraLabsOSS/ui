@@ -145,17 +145,27 @@ export const LiquidMetalButton = ({
       return;
     }
     let effect: MetalButtonEffect | null = null;
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      setUnsupported(true);
+    };
     try {
       effect = new MetalButtonEffect(
         createButtonUniforms(optionsRef.current),
         speedRef.current
       );
+      effect
+        .getCanvas()
+        .addEventListener("webglcontextlost", handleContextLost);
       effect.register(button);
       effectRef.current = effect;
     } catch {
       setUnsupported(true);
     }
     return () => {
+      effect
+        ?.getCanvas()
+        .removeEventListener("webglcontextlost", handleContextLost);
       effect?.dispose();
       effectRef.current = null;
     };

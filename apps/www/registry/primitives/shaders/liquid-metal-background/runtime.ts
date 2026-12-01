@@ -24,12 +24,44 @@ const compileShader = (
   return shader;
 };
 
+/**
+ * Mobile GPUs often expose low-precision mediump floats. The original shader
+ * upgrades both sources to highp in that case; without it the final noise hash
+ * overflows and the surface renders black.
+ */
+const upgradePrecision = (
+  gl: WebGL2RenderingContext,
+  source: string
+): string => {
+  const info = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.MEDIUM_FLOAT);
+  if (!info || info.precision >= 23) {
+    return source;
+  }
+  return source
+    .replaceAll(
+      /precision\s+(lowp|mediump)\s+float;/g,
+      "precision highp float;"
+    )
+    .replaceAll(
+      /\b(uniform|varying|attribute)\s+(lowp|mediump)\s+(\w+)/g,
+      "$1 highp $3"
+    );
+};
+
 const createProgram = (
   gl: WebGL2RenderingContext,
   fragmentShader: string
 ): WebGLProgram => {
-  const vertex = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
-  const fragment = compileShader(gl, gl.FRAGMENT_SHADER, fragmentShader);
+  const vertex = compileShader(
+    gl,
+    gl.VERTEX_SHADER,
+    upgradePrecision(gl, VERTEX_SHADER)
+  );
+  const fragment = compileShader(
+    gl,
+    gl.FRAGMENT_SHADER,
+    upgradePrecision(gl, fragmentShader)
+  );
   const program = gl.createProgram();
   if (!program) {
     throw new Error("LiquidMetalBackground: could not create a WebGL program.");
@@ -241,6 +273,9 @@ export class LiquidMetalRenderer {
     this.speed = speed;
     this.updateSpeed();
   };
+
+  /** Canvas element, exposed so consumers can react to WebGL context loss. */
+  getCanvas = (): HTMLCanvasElement => this.canvas;
 
   dispose = (): void => {
     if (this.disposed) {

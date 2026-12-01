@@ -123,6 +123,8 @@ export class MetalButtonEffect {
     this.renderer.setSpeed(speed);
   };
 
+  getCanvas = (): HTMLCanvasElement => this.renderer.getCanvas();
+
   private tick = (now: number): void => {
     this.raf = requestAnimationFrame(this.tick);
     if (now - this.lastFrame < FRAME_INTERVAL || document.hidden) {
