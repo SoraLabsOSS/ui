@@ -1,0 +1,113 @@
+---
+title: Liquid Metal Background
+description: Full-bleed liquid chrome surface powered by a WebGL2 fragment shader, configured entirely through typed props.
+author:
+  name: Axyl
+  url: https://github.com/Axyl1410
+---
+
+<ComponentPreview
+  name="demo-liquid-metal-background"
+  description="Liquid chrome surface with live shader parameters."
+/>
+
+## Installation
+
+<ComponentInstallation name="liquid-metal-background" />
+
+## Usage
+
+```tsx
+import { LiquidMetalBackground } from "@/components/sora-ui/shaders/liquid-metal-background";
+
+export default function ContactSection() {
+  return (
+    <section className="relative min-h-[60vh] w-full overflow-hidden">
+      <LiquidMetalBackground className="absolute inset-0" />
+      <div className="relative z-10">Your content</div>
+    </section>
+  );
+}
+```
+
+The component renders a decorative canvas behind its children. There are no `data-*` attributes to configure: every shader parameter is a prop, and the canvas is created and disposed with the component lifecycle. When WebGL2 is unavailable it falls back to a static CSS gradient, and reduced-motion users receive a single static frame.
+
+For the same chrome applied to an interactive control, see [Liquid Metal Button](/motion/liquid-metal-button).
+
+## Props
+
+<TypeTable
+  type={{
+    repetition: {
+      description: "Number of chrome stripes across the surface.",
+      type: "number",
+      default: "2.2",
+    },
+    softness: {
+      description: "Softness of the stripe transitions.",
+      type: "number",
+      default: "0.14",
+    },
+    distortion: {
+      description: "Distortion strength applied to the shape edges.",
+      type: "number",
+      default: "0.09",
+    },
+    contour: {
+      description: "Edge hardness and stripe warping, from 0 to 1.",
+      type: "number",
+      default: "0.6",
+    },
+    angle: {
+      description: "Angle of the chrome stripes, in degrees.",
+      type: "number",
+      default: "70",
+    },
+    shiftRed: {
+      description: "Red-channel color dispersion.",
+      type: "number",
+      default: "0.35",
+    },
+    shiftBlue: {
+      description: "Blue-channel color dispersion.",
+      type: "number",
+      default: "0.35",
+    },
+    scale: {
+      description: "Zoom of the metal pattern.",
+      type: "number",
+      default: "1",
+    },
+    colorBack: {
+      description:
+        "Backdrop color underneath the metal, as a hex string with alpha.",
+      type: "string",
+      default: '"#ffffffff"',
+    },
+    colorTint: {
+      description:
+        "Tint color blended over the metal, as a hex string with alpha.",
+      type: "string",
+      default: '"#ffffffff"',
+    },
+    speed: {
+      description:
+        "Animation speed multiplier. Reduced-motion users always get a static frame.",
+      type: "number",
+      default: "1",
+    },
+    className: {
+      description: "Additional CSS classes for the container element.",
+      type: "string",
+    },
+    ref: {
+      description:
+        "Forwarded ref to the container element that holds the canvas.",
+      type: "Ref<HTMLDivElement>",
+    },
+  }}
+/>
+
+## Credits
+
+<ComponentCredits name="liquid-metal-background" />

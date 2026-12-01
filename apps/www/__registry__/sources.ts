@@ -43,6 +43,8 @@ export const sourceLoaders: Record<string, () => Promise<any>> = {
   "tilt-card": () => import("./sources/tilt-card.json"),
   "video-player": () => import("./sources/video-player.json"),
   "flow-lines-background": () => import("./sources/flow-lines-background.json"),
+  "liquid-metal-background": () =>
+    import("./sources/liquid-metal-background.json"),
   "silk-background": () => import("./sources/silk-background.json"),
   "dia-text-reveal": () => import("./sources/dia-text-reveal.json"),
   "draw-underline-link": () => import("./sources/draw-underline-link.json"),
@@ -115,6 +117,8 @@ export const sourceLoaders: Record<string, () => Promise<any>> = {
   "demo-video-player": () => import("./sources/demo-video-player.json"),
   "demo-flow-lines-background": () =>
     import("./sources/demo-flow-lines-background.json"),
+  "demo-liquid-metal-background": () =>
+    import("./sources/demo-liquid-metal-background.json"),
   "demo-silk-background": () => import("./sources/demo-silk-background.json"),
   "demo-dia-text-reveal": () => import("./sources/demo-dia-text-reveal.json"),
   "demo-fog-text-reveal": () => import("./sources/demo-fog-text-reveal.json"),

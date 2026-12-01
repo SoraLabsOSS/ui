@@ -2196,6 +2196,101 @@ export const index: Record<string, any> = {
     })(),
     command: "@soralabs/flow-lines-background",
   },
+  "liquid-metal-background": {
+    name: "liquid-metal-background",
+    description:
+      "Full-bleed liquid chrome surface driven by a WebGL2 fragment shader and typed props.",
+    type: "registry:ui",
+    dependencies: [],
+    devDependencies: undefined,
+    registryDependencies: ["utils"],
+    files: [
+      {
+        path: "registry/primitives/shaders/liquid-metal-background/index.tsx",
+        type: "registry:ui",
+        target: "components/sora-ui/shaders/liquid-metal-background.tsx",
+      },
+      {
+        path: "registry/primitives/shaders/liquid-metal-background/defs.ts",
+        type: "registry:lib",
+        target: "components/sora-ui/shaders/liquid-metal-background/defs.ts",
+      },
+      {
+        path: "registry/primitives/shaders/liquid-metal-background/runtime.ts",
+        type: "registry:lib",
+        target: "components/sora-ui/shaders/liquid-metal-background/runtime.ts",
+      },
+      {
+        path: "registry/primitives/shaders/liquid-metal-background/shaders.ts",
+        type: "registry:lib",
+        target: "components/sora-ui/shaders/liquid-metal-background/shaders.ts",
+      },
+    ],
+    fileGroups: [
+      { title: "Main component", files: ["index.tsx"] },
+      { title: "Shader sources", files: ["shaders.ts"] },
+      { title: "Internal implementation", files: ["defs.ts", "runtime.ts"] },
+    ],
+    hasSource: true,
+    keywords: [],
+    releaseDate: null,
+    inspiration: {
+      type: "reimplemented",
+      label: "Adam Perlis",
+      url: "https://adamperlis.com/",
+      stack: "React and WebGL2",
+    },
+    component: (function component() {
+      const LazyComp = React.lazy(async () => {
+        const mod =
+          await import("@/registry/demo/primitives/shaders/liquid-metal-background/index.tsx");
+        const demoProps = {
+          LiquidMetalBackground: {
+            repetition: { value: 2.2, min: 0.5, max: 6, step: 0.1 },
+            softness: { value: 0.14, min: 0, max: 1, step: 0.01 },
+            distortion: { value: 0.09, min: 0, max: 1, step: 0.01 },
+            contour: { value: 0.6, min: 0, max: 1, step: 0.01 },
+            angle: { value: 70, min: 0, max: 180, step: 1 },
+            shiftRed: { value: 0.35, min: 0, max: 1, step: 0.01 },
+            shiftBlue: { value: 0.35, min: 0, max: 1, step: 0.01 },
+          },
+        };
+        const demoExportName = Object.keys(demoProps)[0];
+        const pascalExportName = Object.keys(mod).find(
+          (key) => typeof mod[key] === "function" && PASCAL_CASE_RE.test(key)
+        );
+        const functionExportName = Object.keys(mod).find(
+          (key) => typeof mod[key] === "function"
+        );
+        const Comp =
+          mod.default ||
+          (demoExportName ? mod[demoExportName] : undefined) ||
+          (pascalExportName ? mod[pascalExportName] : undefined) ||
+          (functionExportName ? mod[functionExportName] : undefined);
+        if (mod.animations) {
+          (LazyComp as any).animations = mod.animations;
+        }
+        if (mod.supportedStaticAnimations) {
+          (LazyComp as any).supportedStaticAnimations =
+            mod.supportedStaticAnimations;
+        }
+        return { default: Comp };
+      });
+      LazyComp.demoProps = {
+        LiquidMetalBackground: {
+          repetition: { value: 2.2, min: 0.5, max: 6, step: 0.1 },
+          softness: { value: 0.14, min: 0, max: 1, step: 0.01 },
+          distortion: { value: 0.09, min: 0, max: 1, step: 0.01 },
+          contour: { value: 0.6, min: 0, max: 1, step: 0.01 },
+          angle: { value: 70, min: 0, max: 180, step: 1 },
+          shiftRed: { value: 0.35, min: 0, max: 1, step: 0.01 },
+          shiftBlue: { value: 0.35, min: 0, max: 1, step: 0.01 },
+        },
+      };
+      return LazyComp;
+    })(),
+    command: "@soralabs/liquid-metal-background",
+  },
   "silk-background": {
     name: "silk-background",
     description:
@@ -6131,6 +6226,76 @@ export const index: Record<string, any> = {
       return LazyComp;
     })(),
     command: "@soralabs/demo-flow-lines-background",
+  },
+  "demo-liquid-metal-background": {
+    name: "demo-liquid-metal-background",
+    description: "Interactive WebGL2 liquid chrome surface demo.",
+    type: "registry:ui",
+    dependencies: undefined,
+    devDependencies: undefined,
+    registryDependencies: ["@soralabs/liquid-metal-background"],
+    files: [
+      {
+        path: "registry/demo/primitives/shaders/liquid-metal-background/index.tsx",
+        type: "registry:ui",
+        target: "components/sora-ui/demo/shaders/liquid-metal-background.tsx",
+      },
+    ],
+    fileGroups: null,
+    hasSource: true,
+    keywords: [],
+    releaseDate: null,
+    inspiration: null,
+    component: (function component() {
+      const LazyComp = React.lazy(async () => {
+        const mod =
+          await import("@/registry/demo/primitives/shaders/liquid-metal-background/index.tsx");
+        const demoProps = {
+          LiquidMetalBackgroundDemo: {
+            repetition: { value: 2.2, min: 0.5, max: 6, step: 0.1 },
+            softness: { value: 0.14, min: 0, max: 1, step: 0.01 },
+            distortion: { value: 0.09, min: 0, max: 1, step: 0.01 },
+            contour: { value: 0.6, min: 0, max: 1, step: 0.01 },
+            angle: { value: 70, min: 0, max: 180, step: 1 },
+            shiftRed: { value: 0.35, min: 0, max: 1, step: 0.01 },
+            shiftBlue: { value: 0.35, min: 0, max: 1, step: 0.01 },
+          },
+        };
+        const demoExportName = Object.keys(demoProps)[0];
+        const pascalExportName = Object.keys(mod).find(
+          (key) => typeof mod[key] === "function" && PASCAL_CASE_RE.test(key)
+        );
+        const functionExportName = Object.keys(mod).find(
+          (key) => typeof mod[key] === "function"
+        );
+        const Comp =
+          mod.default ||
+          (demoExportName ? mod[demoExportName] : undefined) ||
+          (pascalExportName ? mod[pascalExportName] : undefined) ||
+          (functionExportName ? mod[functionExportName] : undefined);
+        if (mod.animations) {
+          (LazyComp as any).animations = mod.animations;
+        }
+        if (mod.supportedStaticAnimations) {
+          (LazyComp as any).supportedStaticAnimations =
+            mod.supportedStaticAnimations;
+        }
+        return { default: Comp };
+      });
+      LazyComp.demoProps = {
+        LiquidMetalBackgroundDemo: {
+          repetition: { value: 2.2, min: 0.5, max: 6, step: 0.1 },
+          softness: { value: 0.14, min: 0, max: 1, step: 0.01 },
+          distortion: { value: 0.09, min: 0, max: 1, step: 0.01 },
+          contour: { value: 0.6, min: 0, max: 1, step: 0.01 },
+          angle: { value: 70, min: 0, max: 180, step: 1 },
+          shiftRed: { value: 0.35, min: 0, max: 1, step: 0.01 },
+          shiftBlue: { value: 0.35, min: 0, max: 1, step: 0.01 },
+        },
+      };
+      return LazyComp;
+    })(),
+    command: "@soralabs/demo-liquid-metal-background",
   },
   "demo-silk-background": {
     name: "demo-silk-background",
