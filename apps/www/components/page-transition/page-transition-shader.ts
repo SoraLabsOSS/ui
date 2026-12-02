@@ -142,6 +142,7 @@ export class PageTransitionShader {
   } | null = null;
 
   private activeTween: gsap.core.Tween | null = null;
+  private activeResolve: (() => void) | null = null;
   private isRendering = false;
   private readonly config: Required<PageTransitionShaderConfig>;
 
@@ -159,10 +160,17 @@ export class PageTransitionShader {
     };
     this.uColor = this.config.color;
 
-    this.initGL();
     this.handleResize = this.handleResize.bind(this);
     this.render = this.render.bind(this);
+    this.handleContextLost = this.handleContextLost.bind(this);
+    this.handleContextRestored = this.handleContextRestored.bind(this);
+    this.canvas.addEventListener("webglcontextlost", this.handleContextLost);
+    this.canvas.addEventListener(
+      "webglcontextrestored",
+      this.handleContextRestored
+    );
 
+    this.initGL();
     window.addEventListener("resize", this.handleResize);
     this.handleResize();
   }
@@ -246,6 +254,22 @@ export class PageTransitionShader {
     return shader;
   }
 
+  private handleContextLost(event: Event) {
+    event.preventDefault();
+    this.activeTween?.kill();
+    this.activeTween = null;
+    this.activeResolve?.();
+    this.activeResolve = null;
+    this.stopTicker();
+    this.program = null;
+    this.locations = null;
+  }
+
+  private handleContextRestored() {
+    this.initGL();
+    this.handleResize();
+  }
+
   handleResize() {
     if (!(this.gl && this.program && this.locations)) {
       return;
@@ -326,11 +350,13 @@ export class PageTransitionShader {
     this.startTicker();
 
     return new Promise((resolve) => {
+      this.activeResolve = resolve;
       this.activeTween = gsap.to(this, {
         duration,
         ease,
         onComplete: () => {
           this.activeTween = null;
+          this.activeResolve = null;
           resolve();
         },
         uProgress: 1,
@@ -349,11 +375,13 @@ export class PageTransitionShader {
     this.startTicker();
 
     return new Promise((resolve) => {
+      this.activeResolve = resolve;
       this.activeTween = gsap.to(this, {
         duration,
         ease,
         onComplete: () => {
           this.activeTween = null;
+          this.activeResolve = null;
           this.stopTicker();
           resolve();
         },
@@ -366,8 +394,16 @@ export class PageTransitionShader {
     if (this.activeTween) {
       this.activeTween.kill();
     }
+    this.activeTween = null;
+    this.activeResolve?.();
+    this.activeResolve = null;
     this.stopTicker();
     window.removeEventListener("resize", this.handleResize);
+    this.canvas.removeEventListener("webglcontextlost", this.handleContextLost);
+    this.canvas.removeEventListener(
+      "webglcontextrestored",
+      this.handleContextRestored
+    );
 
     if (this.gl) {
       if (this.buffer) {

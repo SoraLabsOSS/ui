@@ -290,6 +290,9 @@ export class LiquidMetalRenderer {
     this.intersectionObserver?.disconnect();
     this.document.removeEventListener("visibilitychange", this.updateSpeed);
     this.gl.deleteProgram(this.program);
+    // Browsers cap live WebGL contexts; releasing eagerly keeps repeated
+    // preview remounts from evicting the page-transition shader's context.
+    this.gl.getExtension("WEBGL_lose_context")?.loseContext();
     this.canvas.remove();
   };
 }
