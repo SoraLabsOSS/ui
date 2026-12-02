@@ -93,6 +93,19 @@ bun run registry:build        # merges registry-item.json, builds public/r/*.jso
 
 There is no test runner configured in this repo — verification is via `check-types`, `lint`, `registry:build`, and `bun run doctor <name>` (for targeted component health checks; avoid `doctor --all` during feature work). `registry:build` already runs `ultracite fix` on the files it generates (`apps/www/__registry__/*`, `public/r/*.json`). Do not run a second `bun x ultracite fix` / `bun run format:write` just because you ran `registry:build`.
 
+### Browser verification (optional)
+
+For visual/interaction work (animations, shaders, page transitions), `agent-browser` drives the dev server from the shell without adding a test framework:
+
+```bash
+npx agent-browser open http://localhost:3000/motion/<name>
+npx agent-browser snapshot -i           # compact a11y tree with @e1/@e2 refs
+npx agent-browser click @e1             # interact by ref; re-snapshot after navigation
+npx agent-browser console               # JS errors and WebGL warnings
+```
+
+Run `npx agent-browser install` once (downloads Chrome for Testing). Agents should use `npx agent-browser skills get core` for the current command reference. Useful for motion: `screenshot --if-changed`, `record start out.webm --fps 60` (needs ffmpeg), `vitals`. Optional — contributors are not expected to write E2E tests.
+
 Git hooks (lefthook): pre-commit runs `ultracite fix` on staged files and `lint:links` on `apps/www/content/**`; pre-push runs `bun run check-types`.
 
 ## Architecture

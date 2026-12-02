@@ -31,7 +31,7 @@ The docs site and its Postgres database run on [Neon](https://neon.tech) — ser
 
 ## Introduction
 
-This is a **Turborepo** monorepo. We use **[Bun](https://bun.sh)** (`bun@1.3.5`, pinned in `packageManager`) for installs and scripts, and **Ultracite (Biome)** for lint/format.
+This is a **Turborepo** monorepo. We use **[Bun](https://bun.sh)** (`bun@1.3.5`, pinned in `packageManager`) for installs and scripts, and **Ultracite** (Oxlint/Oxfmt) for lint/format.
 
 Almost all component work happens in **`apps/www`** (Next.js docs site + registry).
 
@@ -146,9 +146,21 @@ cd apps/www && bun run lint:links       # internal doc links under content/
 
 There is no test runner — rely on `doctor <name>`, `check-types`, `lint`, and `registry:build`.
 
-**Git hooks (lefthook):** pre-commit runs Ultracite fix on staged JS/TS/JSON/CSS and `lint:links` on `apps/www/content/**`; pre-push runs `bun run build`.
+**Optional browser check:** For animation/shader/transition changes, [agent-browser](https://agent-browser.dev/) drives the running site from the shell — no E2E test files needed:
 
-**Windows:** do not use bare `npx biome` / `npx tsc` in this repo (unrelated decoy packages). Use `node_modules/.bin/biome.exe` and `node_modules/.bin/tsc.exe` instead.
+```bash
+npx agent-browser install                          # once, downloads Chrome
+npx agent-browser open http://localhost:3000/motion/<name>
+npx agent-browser snapshot -i                     # interactive elements with @e1/@e2 refs
+npx agent-browser console                         # JS errors / WebGL warnings
+npx agent-browser click @e1                       # re-snapshot after navigation
+```
+
+Useful for motion: `npx agent-browser screenshot --if-changed`, `npx agent-browser record start out.webm --fps 60` (needs ffmpeg), `npx agent-browser vitals`. Optional and non-blocking — contributors are not expected to add Playwright or write E2E tests.
+
+**Git hooks (lefthook):** pre-commit runs Ultracite fix on staged files and `lint:links` on `apps/www/content/**`; pre-push runs `bun run check-types`.
+
+**Windows:** do not use bare `npx tsc` in this repo (an unrelated decoy package). Use `node_modules/.bin/tsc.exe` instead.
 
 ## Fast track for new contributors (Recommended)
 
