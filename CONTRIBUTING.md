@@ -149,14 +149,14 @@ There is no test runner — rely on `doctor <name>`, `check-types`, `lint`, and 
 **Optional browser check:** For animation/shader/transition changes, [agent-browser](https://agent-browser.dev/) drives the running site from the shell — no E2E test files needed:
 
 ```bash
-npx agent-browser install                          # once, downloads Chrome
-npx agent-browser open http://localhost:3000/motion/<name>
-npx agent-browser snapshot -i                     # interactive elements with @e1/@e2 refs
-npx agent-browser console                         # JS errors / WebGL warnings
-npx agent-browser click @e1                       # re-snapshot after navigation
+bunx agent-browser install                          # once, downloads Chrome
+bunx agent-browser open http://localhost:3000/motion/<name>
+bunx agent-browser snapshot -i                     # interactive elements with @e1/@e2 refs
+bunx agent-browser console                         # JS errors / WebGL warnings
+bunx agent-browser click @e1                       # re-snapshot after navigation
 ```
 
-Useful for motion: `npx agent-browser screenshot --if-changed`, `npx agent-browser record start out.webm --fps 60` (needs ffmpeg), `npx agent-browser vitals`. Optional and non-blocking — contributors are not expected to add Playwright or write E2E tests.
+Useful for motion: `bunx agent-browser screenshot --if-changed`, `bunx agent-browser record start out.webm --fps 60` (needs ffmpeg), `bunx agent-browser vitals`. Optional and non-blocking — contributors are not expected to add Playwright or write E2E tests.
 
 **Git hooks (lefthook):** pre-commit runs Ultracite fix on staged files and `lint:links` on `apps/www/content/**`; pre-push runs `bun run check-types`.
 

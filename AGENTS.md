@@ -98,13 +98,13 @@ There is no test runner configured in this repo — verification is via `check-t
 For visual/interaction work (animations, shaders, page transitions), `agent-browser` drives the dev server from the shell without adding a test framework:
 
 ```bash
-npx agent-browser open http://localhost:3000/motion/<name>
-npx agent-browser snapshot -i           # compact a11y tree with @e1/@e2 refs
-npx agent-browser click @e1             # interact by ref; re-snapshot after navigation
-npx agent-browser console               # JS errors and WebGL warnings
+bunx agent-browser open http://localhost:3000/motion/<name>
+bunx agent-browser snapshot -i           # compact a11y tree with @e1/@e2 refs
+bunx agent-browser click @e1             # interact by ref; re-snapshot after navigation
+bunx agent-browser console               # JS errors and WebGL warnings
 ```
 
-Run `npx agent-browser install` once (downloads Chrome for Testing). Agents should use `npx agent-browser skills get core` for the current command reference. Useful for motion: `screenshot --if-changed`, `record start out.webm --fps 60` (needs ffmpeg), `vitals`. Optional — contributors are not expected to write E2E tests.
+Run `bunx agent-browser install` once (downloads Chrome for Testing). Agents should use `bunx agent-browser skills get core` for the current command reference. Useful for motion: `screenshot --if-changed`, `record start out.webm --fps 60` (needs ffmpeg), `vitals`. Optional — contributors are not expected to write E2E tests.
 
 Git hooks (lefthook): pre-commit runs `ultracite fix` on staged files and `lint:links` on `apps/www/content/**`; pre-push runs `bun run check-types`.
 
