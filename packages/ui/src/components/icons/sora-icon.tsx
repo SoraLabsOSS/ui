@@ -9,7 +9,7 @@ const sizes = {
 };
 
 export const SORA_LOGO_PATH =
-  "M 150.245 -0.676 L 150.658 49.581 L 49.237 49.477 L 49.714 -0.758 L 150.245 -0.676 Z M 49.342 150.419 L 49.237 49.477 L -1.04 49.794 L -1.304 150.337 L 49.342 150.419 Z M 150.763 150.523 L 150.658 49.581 L 201.304 49.663 L 201.04 150.206 L 150.763 150.523 Z M 150.763 150.523 L 49.342 150.419 L 49.755 200.676 L 150.286 200.758 L 150.763 150.523 Z";
+  "M400 50A50 50 0 0 0 450 100A50 50 0 0 1 500 150L500 350A50 50 0 0 1 450 400A50 50 0 0 0 400 450A50 50 0 0 1 350 500L150 500A50 50 0 0 1 100 450A50 50 0 0 0 50 400A50 50 0 0 1 0 350L0 150A50 50 0 0 1 50 100A50 50 0 0 0 100 50A50 50 0 0 1 150 0L350 0A50 50 0 0 1 400 50ZM100 150L100 350A50 50 0 0 0 150 400L350 400A50 50 0 0 0 400 350L400 150A50 50 0 0 0 350 100L150 100A50 50 0 0 0 100 150Z";
 
 export function SoraIcon({
   size = "sm",
@@ -23,12 +23,12 @@ export function SoraIcon({
     <svg
       className={cn(sizes[size], className)}
       fill="currentColor"
-      viewBox="0 0 200 200"
+      viewBox="0 0 500 500"
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
       <title>Sora UI</title>
-      <g transform="translate(100 100) scale(0.8292) translate(-100 -100)">
+      <g transform="translate(250 250) scale(0.8292) translate(-250 -250)">
         <path d={SORA_LOGO_PATH} />
       </g>
     </svg>

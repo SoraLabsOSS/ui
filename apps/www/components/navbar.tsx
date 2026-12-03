@@ -1,5 +1,6 @@
 "use client";
 
+import { SORA_LOGO_PATH } from "@workspace/ui/components/icons/sora-icon";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -253,11 +254,12 @@ export function Navbar({
                     <svg
                       className="nav-logo__icon-svg"
                       fill="currentColor"
-                      viewBox="0 0 200 200"
+                      viewBox="0 0 500 500"
+                      xmlns="http://www.w3.org/2000/svg"
                     >
                       <title>Sora UI Icon</title>
-                      <g transform="translate(100 100) scale(0.8292) translate(-100 -100)">
-                        <path d="M 150.245 -0.676 L 150.658 49.581 L 49.237 49.477 L 49.714 -0.758 L 150.245 -0.676 Z M 49.342 150.419 L 49.237 49.477 L -1.04 49.794 L -1.304 150.337 L 49.342 150.419 Z M 150.763 150.523 L 150.658 49.581 L 201.304 49.663 L 201.04 150.206 L 150.763 150.523 Z M 150.763 150.523 L 49.342 150.419 L 49.755 200.676 L 150.286 200.758 L 150.763 150.523 Z" />
+                      <g transform="translate(250 250) scale(0.8292) translate(-250 -250)">
+                        <path d={SORA_LOGO_PATH} />
                       </g>
                     </svg>
                   </Link>

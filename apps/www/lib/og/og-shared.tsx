@@ -58,11 +58,11 @@ export function OgSoraUiBrand() {
         aria-hidden="true"
         fill="#fff"
         height="52"
-        viewBox="0 0 200 200"
+        viewBox="0 0 500 500"
         width="52"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <g transform="translate(100 100) scale(0.8292) translate(-100 -100)">
+        <g transform="translate(250 250) scale(0.8292) translate(-250 -250)">
           <path d={SORA_LOGO_PATH} />
         </g>
       </svg>
