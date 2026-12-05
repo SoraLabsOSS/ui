@@ -108,6 +108,37 @@ interface RegistryItem {
   type: string;
 }
 
+const TS_EXTENSION_RE = /\.tsx?$/;
+let registryModuleTargets = new Map<string, string>();
+
+function createRegistryModuleTargets(
+  items: RegistryItem[]
+): Map<string, string> {
+  const targets = new Map<string, string>();
+  for (const item of items) {
+    for (const file of item.files ?? []) {
+      if (
+        !file.path.startsWith("registry/") ||
+        !file.target?.startsWith("components/sora-ui/")
+      ) {
+        continue;
+      }
+
+      const sourcePath = file.path
+        .slice("registry/".length)
+        .replace(TS_EXTENSION_RE, "");
+      const targetPath = file.target
+        .slice("components/sora-ui/".length)
+        .replace(TS_EXTENSION_RE, "");
+      targets.set(sourcePath, targetPath);
+      if (sourcePath.endsWith("/index")) {
+        targets.set(sourcePath.slice(0, -"/index".length), targetPath);
+      }
+    }
+  }
+  return targets;
+}
+
 function inferSyntheticDemoTarget(item: RegistryItem): string {
   const target = item.files?.[0]?.target;
   if (target?.startsWith("components/sora-ui/")) {
@@ -237,6 +268,11 @@ function resolveBlocksPreviewPath(
 
 function rewriteRegistryModulePath(content: string): string {
   const rest = content.slice("@/registry/".length);
+  const target = registryModuleTargets.get(rest.replace(TS_EXTENSION_RE, ""));
+  if (target) {
+    return `@/components/sora-ui/${target}`;
+  }
+
   if (rest.startsWith("lib/") || rest.startsWith("hooks/")) {
     return `@/${rest}`;
   }
@@ -254,13 +290,7 @@ function rewriteRegistryModulePath(content: string): string {
     }
   }
 
-  const standardPrefixes = [
-    "ui/",
-    "primitives/",
-    "components/",
-    "blocks/",
-    "icons/",
-  ];
+  const standardPrefixes = ["ui/", "components/", "blocks/", "icons/"];
   for (const prefix of standardPrefixes) {
     if (rest.startsWith(prefix)) {
       return `@/components/sora-ui/${rest.slice(prefix.length)}`;
@@ -289,7 +319,6 @@ function replaceRegistryPaths(inputStr: string): string {
 }
 
 const RELATIVE_SPECIFIER_RE = /(["'])(\.{1,2}\/[^"'\n]+)\1/g;
-const TS_EXTENSION_RE = /\.tsx?$/;
 const INDEX_FILE_SUFFIX = "/index.tsx";
 
 /**
@@ -465,6 +494,7 @@ async function buildRegistryFile() {
   const registryData = JSON.parse(registryJsonContent);
   const registryFolderPath = path.join(process.cwd(), "registry");
   const newItems = await getRegistryItemsFromFolder(registryFolderPath);
+  registryModuleTargets = createRegistryModuleTargets(newItems);
 
   // Collect all names referenced in docs
   const documentedNames = await collectDocumentedNames();
