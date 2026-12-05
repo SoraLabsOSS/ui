@@ -27,6 +27,11 @@ import { DynamicCodeBlock } from "@/components/docs/dynamic-codeblock";
 import { RefreshButton } from "@/components/docs/refresh";
 import { Tweakpane } from "@/components/docs/tweakpane";
 import type { Binds } from "@/components/docs/tweakpane";
+import {
+  extractPropsForCodegen,
+  generateUsageExampleCode,
+  installImportPathFromTarget,
+} from "@/lib/docs/generate-usage-example-code";
 import { flattenFirstLevel, unwrapValues } from "@/lib/registry/demo-props";
 import {
   Tabs,
@@ -49,8 +54,66 @@ interface ComponentPreviewProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 const UI_FRAMEWORK_PREFIX = /^(base|radix)-/;
+const USAGE_CODE_TOKEN_RE =
+  /("(?:\\.|[^"\\])*")|(<\/?[A-Za-z][\w.]*)|\b(import|from|export|default|function|return)\b|\b(true|false|null|undefined)\b|\b\d+(?:\.\d+)?\b|([A-Za-z_$][\w$]*)(?=\s*=\s*\{)/g;
 
 type RegistryIndexEntry = (typeof index)[string];
+
+function usageCodeTokenColor(
+  match: RegExpMatchArray,
+  token: string
+): string | undefined {
+  if (match[1]) {
+    return "text-[#032F62] dark:text-[#9ECBFF]";
+  }
+  if (match[2]) {
+    return "text-[#005CC5] dark:text-[#79B8FF]";
+  }
+  if (match[3]) {
+    return "text-[#D73A49] dark:text-[#F97583]";
+  }
+  if (match[4] || /^\d/.test(token)) {
+    return "text-[#005CC5] dark:text-[#79B8FF]";
+  }
+  if (match[5]) {
+    return "text-[#6F42C1] dark:text-[#B392F0]";
+  }
+}
+
+function HighlightedUsageCode({ code }: { code: string }) {
+  const nodes: ReactNode[] = [];
+  let lastIndex = 0;
+  let tokenIndex = 0;
+
+  for (const match of code.matchAll(
+    new RegExp(USAGE_CODE_TOKEN_RE.source, "g")
+  )) {
+    const index = match.index ?? 0;
+    if (index > lastIndex) {
+      nodes.push(code.slice(lastIndex, index));
+    }
+
+    const token = match[0];
+    const color = usageCodeTokenColor(match, token);
+
+    nodes.push(
+      color ? (
+        <span className={color} key={tokenIndex++}>
+          {token}
+        </span>
+      ) : (
+        token
+      )
+    );
+    lastIndex = index + token.length;
+  }
+
+  if (lastIndex < code.length) {
+    nodes.push(code.slice(lastIndex));
+  }
+
+  return <code>{nodes}</code>;
+}
 
 function isCanonicalDemoForItem(demoName: string, depName: string): boolean {
   const strippedDep = depName.replace(UI_FRAMEWORK_PREFIX, "");
@@ -108,6 +171,37 @@ function resolveUsageCodeEntry(
   return index[previewName] as RegistryIndexEntry | undefined;
 }
 
+function resolveLiveCodeEntry(
+  name: string,
+  demoProps: Record<string, unknown>
+): RegistryIndexEntry | undefined {
+  const entry = index[name] as RegistryIndexEntry | undefined;
+  if (entry?.files?.[0]?.target && !entry.files[0].target.includes("/demo/")) {
+    return entry;
+  }
+
+  const componentName = Object.keys(demoProps)[0];
+  if (!componentName) {
+    return entry;
+  }
+
+  for (const dependency of entry?.registryDependencies ?? []) {
+    const dependencyName = dependency.replace(/^@soralabs\//, "");
+    const dependencyEntry = index[dependencyName] as
+      | RegistryIndexEntry
+      | undefined;
+    if (
+      Object.keys(dependencyEntry?.component?.demoProps ?? {}).includes(
+        componentName
+      )
+    ) {
+      return dependencyEntry;
+    }
+  }
+
+  return entry;
+}
+
 export function ComponentPreview({
   name,
   demo,
@@ -148,13 +242,38 @@ export function ComponentPreview({
   }, [name, demo]);
 
   const { sourceName } = usageCodeMeta;
+  const liveUsageCode = useMemo(() => {
+    if (Object.keys(demoPropsConfig).length === 0) {
+      return null;
+    }
+
+    const entry = resolveLiveCodeEntry(name, demoPropsConfig);
+    const target = entry?.files?.[0]?.target;
+    const props = extractPropsForCodegen(
+      demoPropsConfig,
+      componentProps ?? unwrapValues(demoPropsConfig)
+    );
+    if (!(target && !target.includes("/demo/") && props)) {
+      return null;
+    }
+
+    return generateUsageExampleCode({
+      ...props,
+      importPath: installImportPathFromTarget(target),
+    });
+  }, [componentProps, demoPropsConfig, name]);
+
   const [hasOpenedCode, setHasOpenedCode] = useState(false);
   const shouldRenderCode = hasOpenedCode || activeTab === "code";
   const previewPaneRef = useRef<HTMLDivElement>(null);
   const [previewHeight, setPreviewHeight] = useState(496);
 
   const preloadSource = useCallback(() => {
-    if ((staticContent !== null && staticHtml !== null) || !sourceName) {
+    if (
+      liveUsageCode ||
+      (staticContent !== null && staticHtml !== null) ||
+      !sourceName
+    ) {
       return;
     }
     Promise.all([
@@ -168,7 +287,7 @@ export function ComponentPreview({
         setStaticHtml(html);
       }
     });
-  }, [sourceName, staticContent, staticHtml]);
+  }, [liveUsageCode, sourceName, staticContent, staticHtml]);
 
   // oxlint-disable-next-line react-hooks/exhaustive-deps -- reset static code on source change
   useEffect(() => {
@@ -274,7 +393,20 @@ export function ComponentPreview({
   }, [componentProps]);
 
   let codeBlockNode: ReactNode;
-  if (staticHtml) {
+  if (liveUsageCode) {
+    codeBlockNode = (
+      <CodeBlock
+        className="my-0 rounded-none border-0"
+        code={liveUsageCode}
+        icon={<ReactIcon />}
+        title={usageCodeMeta.title}
+      >
+        <Pre className="text-foreground whitespace-pre">
+          <HighlightedUsageCode code={liveUsageCode} />
+        </Pre>
+      </CodeBlock>
+    );
+  } else if (staticHtml) {
     codeBlockNode = (
       <CodeBlock
         className="my-0 rounded-none border-0"

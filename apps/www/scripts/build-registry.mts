@@ -752,6 +752,7 @@ export const previewComponents: Record<string, any> = {`;
     }[];
   }[] = [];
   const sourcesLoadersList: string[] = [];
+  const sourcesWithoutHighlight = new Set<string>();
 
   const appendIndexEntry = (
     item: RegistryItem,
@@ -776,6 +777,9 @@ export const previewComponents: Record<string, any> = {`;
       sourcesLoadersList.push(
         `  "${item.name}": () => import("./sources/${item.name}.json"),`
       );
+      if (options?.codeOnly) {
+        sourcesWithoutHighlight.add(item.name);
+      }
     }
 
     const filesMetadata = filesWithContent.map(({ path, type, target }) => ({
@@ -1053,12 +1057,13 @@ export { loadComponentSource, loadComponentFiles, loadComponentHtml } from "./so
   }
 
   for (const s of sourcesToWrite) {
+    const shouldHighlight = !sourcesWithoutHighlight.has(s.name);
     const isMultiFile = (s.files?.length ?? 0) > 1;
 
     let rootHtml: string | undefined;
     let filesWithHtml = s.files;
 
-    if (isMultiFile) {
+    if (shouldHighlight && isMultiFile) {
       // For multi-file components, highlight each file individually
       filesWithHtml = s.files?.map((file) => {
         const fileHtml = file.content
@@ -1066,7 +1071,7 @@ export { loadComponentSource, loadComponentFiles, loadComponentHtml } from "./so
           : undefined;
         return fileHtml ? { ...file, highlightedHtml: fileHtml } : file;
       });
-    } else if (s.code) {
+    } else if (shouldHighlight && s.code) {
       // For single-file components, only highlight the root code to avoid duplicate payloads
       rootHtml = highlightSourceCode(highlighter, s.code);
     }
