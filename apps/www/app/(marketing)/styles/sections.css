@@ -121,6 +121,14 @@
   outline-offset: 3px;
 }
 
+@media screen and (max-width: 991px) {
+  .home-layout .home-hero__title-row {
+    width: 100%;
+    flex-flow: row wrap;
+    column-gap: 0.6em;
+  }
+}
+
 .home-layout .nav-logo__wordmark-svg,
 .home-layout
   [data-scrolling-started][data-nav-status="active"]
@@ -432,6 +440,12 @@
 
 .home-layout [data-wf--padding-hero--variant="nav-xl"] {
   height: calc(var(--nav-bar-height) + max(8.333em, 25svh));
+}
+
+@media screen and (max-width: 767px) {
+  .home-layout .home-hero [data-wf--padding-hero--variant="nav-large"] {
+    height: calc(var(--nav-bar-height) + max(5em, 15svh));
+  }
 }
 
 /* ------------------------- PRICING CARDS ------------------------------------------- */
