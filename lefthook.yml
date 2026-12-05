@@ -29,6 +29,13 @@ pre-commit:
     - run: bun run --cwd apps/www lint:links
       glob:
         - "apps/www/content/**"
+    - run: bun run registry:check-imports
+      glob:
+        - "apps/www/registry/**"
+        - "apps/www/__registry__/sources/**"
+        - "apps/www/public/r/**"
+        - "apps/www/scripts/build-registry.mts"
+        - "apps/www/scripts/check-registry-imports.mts"
 
 pre-push:
   jobs:

@@ -10,6 +10,7 @@
     "start": "next start -p 3000",
     "postinstall": "fumadocs-mdx",
     "registry:build": "bun ./scripts/build-registry.mts",
+    "registry:check-imports": "bun ./scripts/check-registry-imports.mts",
     "test:registry": "bun ./scripts/test-registry-integrity.mts",
     "lint": "ultracite check",
     "lint:links": "bun ./scripts/lint-links.ts",

@@ -50,6 +50,7 @@ jobs:
         id: registry-sync
         run: |
           bun run registry:build
+          bun run registry:check-imports
           # If there is any diff, emit a warning but do not fail the job
           if ! git diff --quiet apps/www/__registry__ apps/www/public/r; then
             echo "::warning file=apps/www/__registry__::Registry files differ – review the changes"

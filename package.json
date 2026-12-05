@@ -27,6 +27,7 @@
     "format:write": "ultracite fix",
     "format:check": "ultracite check",
     "registry:build": "bun run --cwd apps/www registry:build",
+    "registry:check-imports": "bun run --cwd apps/www registry:check-imports",
     "create:primitive": "bun packages/www-cli/src/index.ts create primitive",
     "create:ui": "bun packages/www-cli/src/index.ts create ui",
     "create:blocks": "bun packages/www-cli/src/index.ts create blocks",
