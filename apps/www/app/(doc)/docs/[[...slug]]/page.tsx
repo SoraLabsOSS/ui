@@ -139,28 +139,32 @@ async function DocsPageBody({ slug }: { slug?: string[] }) {
         <DocsTitle className="font-medium">{page.data.title}</DocsTitle>
         {(prevNav || nextNav) && (
           <div className="flex flex-row items-center gap-1.5 pt-0.5">
-            <Link
-              aria-disabled={!prevNav}
-              aria-label={
-                prevNav ? `Go to ${prevNav.name}` : "No previous page"
-              }
-              className={prevNav ? undefined : "pointer-events-none opacity-50"}
-              href={prevNav?.url ?? page.url}
-            >
-              <Button size="icon-sm" variant="accent">
-                <ArrowLeft />
-              </Button>
-            </Link>
-            <Link
-              aria-disabled={!nextNav}
-              aria-label={nextNav ? `Go to ${nextNav.name}` : "No next page"}
-              className={nextNav ? undefined : "pointer-events-none opacity-50"}
-              href={nextNav?.url ?? page.url}
-            >
-              <Button size="icon-sm" variant="accent">
-                <ArrowRight />
-              </Button>
-            </Link>
+            <Button asChild size="icon-sm" variant="accent">
+              <Link
+                aria-disabled={!prevNav}
+                aria-label={
+                  prevNav ? `Go to ${prevNav.name}` : "No previous page"
+                }
+                className={
+                  prevNav ? undefined : "pointer-events-none opacity-50"
+                }
+                href={prevNav?.url ?? page.url}
+              >
+                <ArrowLeft aria-hidden="true" />
+              </Link>
+            </Button>
+            <Button asChild size="icon-sm" variant="accent">
+              <Link
+                aria-disabled={!nextNav}
+                aria-label={nextNav ? `Go to ${nextNav.name}` : "No next page"}
+                className={
+                  nextNav ? undefined : "pointer-events-none opacity-50"
+                }
+                href={nextNav?.url ?? page.url}
+              >
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         )}
       </div>

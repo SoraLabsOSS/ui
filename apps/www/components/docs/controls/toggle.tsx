@@ -50,6 +50,7 @@ export const ControlToggle = ({
 
       <div
         className="dialkit-segmented relative inline-flex h-[34px] items-center rounded-[8px] bg-black/[0.05] p-[2px] select-none dark:bg-white/[0.06]"
+        aria-label={label}
         onKeyDown={handleKeyDown}
         role="radiogroup"
         tabIndex={0}

@@ -1,13 +1,30 @@
 "use client";
 
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@workspace/ui/components/ui/popover";
 import { cn } from "@workspace/ui/lib/utils";
 import { cva } from "class-variance-authority";
 import Link from "fumadocs-core/link";
-import { Info } from "fumadocs-ui/components/type-table";
 import { Info as InfoIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 const fieldClassName = "inline-flex flex-row items-center gap-1";
+
+function Info({ label, children }: { children: ReactNode; label: string }) {
+  return (
+    <Popover>
+      <PopoverTrigger aria-label={label}>
+        <InfoIcon aria-hidden="true" className="size-4" />
+      </PopoverTrigger>
+      <PopoverContent className="prose prose-no-margin max-h-[400px] max-w-[400px] min-w-[220px] overflow-auto text-sm">
+        {children}
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 const codeChip = cva(
   "bg-muted/50 text-foreground rounded-md px-1 py-0.5 font-mono text-xs",
@@ -73,18 +90,25 @@ export function SoraTypeTable({ type, className }: SoraTypeTableProps) {
                     {key}
                     {value.required ? null : "?"}
                   </code>
-                  {value.description ? <Info>{value.description}</Info> : null}
+                  {value.description ? (
+                    <Info label={`More about ${key}`}>{value.description}</Info>
+                  ) : null}
                 </div>
               </td>
               <td className="px-3 py-2.5 align-top">
                 <div className={fieldClassName}>
                   <code className={codeChip()}>{value.type}</code>
                   {value.typeDescription ? (
-                    <Info>{value.typeDescription}</Info>
+                    <Info label={`More about the ${key} type`}>
+                      {value.typeDescription}
+                    </Info>
                   ) : null}
                   {value.typeDescriptionLink ? (
-                    <Link href={value.typeDescriptionLink}>
-                      <InfoIcon className="size-4" />
+                    <Link
+                      aria-label={`More about the ${key} type`}
+                      href={value.typeDescriptionLink}
+                    >
+                      <InfoIcon aria-hidden="true" className="size-4" />
                     </Link>
                   ) : null}
                 </div>

@@ -68,6 +68,7 @@ function CopyButton({
 
   return (
     <Button
+      aria-label={isCopied ? "Copied to clipboard" : "Copy to clipboard"}
       className={cn(className)}
       data-slot="copy-button"
       onClick={handleCopy}
