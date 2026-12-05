@@ -16,23 +16,16 @@ export function Hero() {
           </div>
           <div className="home-hero__description-row">
             <p className="home-hero__description-p">
-              Open-source, fully animated React components that are easy to
-              browse, compose, and build with AI.
+              Open-source React{" "}
+              <Link className="home-hero__description-link" href="/motion">
+                motion primitives
+              </Link>{" "}
+              and{" "}
+              <Link className="home-hero__description-link" href="/blocks">
+                animated components
+              </Link>
+              , made to explore, compose, and build with AI.
             </p>
-            <div className="home-hero__actions">
-              <Link
-                className="home-hero__action home-hero__action--primary"
-                href="/motion"
-              >
-                Explore Motion
-              </Link>
-              <Link
-                className="home-hero__action home-hero__action--secondary"
-                href="/blocks"
-              >
-                Browse Components
-              </Link>
-            </div>
           </div>
         </div>
       </div>

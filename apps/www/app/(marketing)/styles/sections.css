@@ -74,51 +74,15 @@
   }
 }
 
-.home-layout .home-hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-
-.home-layout .home-hero__action {
-  display: inline-flex;
-  min-height: 3rem;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.25rem;
-  border: 1px solid transparent;
-  border-radius: 0.875rem;
-  font-size: 0.9rem;
-  font-weight: 500;
+.home-layout .home-hero__description-link {
+  color: var(--color-coral);
   text-decoration: none;
-  transition:
-    background-color var(--animation-ease),
-    border-color var(--animation-ease);
 }
 
-.home-layout .home-hero__action--primary {
-  color: #ffffff;
-  background-color: var(--color-electric);
-}
-
-.home-layout .home-hero__action--primary:hover {
-  background-color: var(--color-coral);
-}
-
-.home-layout .home-hero__action--secondary {
-  border-color: color-mix(in srgb, currentColor 25%, transparent);
-  color: currentColor;
-}
-
-.home-layout .home-hero__action--secondary:hover {
-  border-color: currentColor;
-}
-
-.home-layout .home-hero__action:focus-visible {
-  outline: 2px solid var(--color-coral);
-  outline-offset: 3px;
+.home-layout .home-hero__description-link:hover,
+.home-layout .home-hero__description-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 @media screen and (max-width: 991px) {
