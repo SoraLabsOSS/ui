@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import "@/app/(marketing)/home.css";
 import { usePageTransition } from "@/components/page-transition/page-transition-provider";
 import type { TransitionMode } from "@/components/page-transition/page-transition-provider";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import { useButton3DHover } from "@/hooks/use-button-3d-hover";
 import { NAV_EXPLORE, NAV_PRODUCTS, NAV_SOCIALS } from "@/lib/navigation";
 
@@ -448,6 +449,10 @@ export function Navbar({
                               </a>
                             ))}
                           </div>
+                        </div>
+                        <div className="nav-bar__appearance">
+                          <span className="eyebrow">Appearance</span>
+                          <ThemeSwitcher />
                         </div>
                       </div>
 

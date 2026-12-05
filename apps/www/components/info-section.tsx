@@ -1,4 +1,5 @@
 import { Bunny } from "@/components/docs/bunny";
+import { HomeMotionGallery } from "@/components/home-motion-gallery";
 
 export function InfoSection() {
   return (
@@ -74,6 +75,7 @@ export function InfoSection() {
             </ul>
           </div>
         </div>
+        <HomeMotionGallery />
       </div>
     </section>
   );

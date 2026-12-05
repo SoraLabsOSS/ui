@@ -642,6 +642,14 @@ html.theme-transitioning *::after {
   animation: none;
 }
 
+.home-layout.sora-navbar-root .nav {
+  view-transition-name: sora-marketing-navbar;
+}
+
+::view-transition-group(sora-marketing-navbar) {
+  z-index: 1000;
+}
+
 @keyframes theme-reveal {
   from {
     clip-path: circle(0% at top right);
