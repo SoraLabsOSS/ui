@@ -634,6 +634,10 @@ html.theme-transitioning *::after {
 }
 
 ::view-transition-new(root) {
+  animation: none;
+}
+
+html.theme-view-transition::view-transition-new(root) {
   animation: theme-reveal 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 

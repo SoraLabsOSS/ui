@@ -63,9 +63,14 @@ export function setThemeWithTransition(
     return;
   }
 
+  document.documentElement.classList.add("theme-view-transition");
   const transition = doc.startViewTransition(() => {
     applyThemeToDom(theme);
     setTheme(theme);
   });
-  transition.finished.catch(() => {});
+  transition.finished
+    .catch(() => {})
+    .finally(() => {
+      document.documentElement.classList.remove("theme-view-transition");
+    });
 }
