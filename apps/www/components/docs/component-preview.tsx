@@ -124,6 +124,10 @@ function isCanonicalDemoForItem(demoName: string, depName: string): boolean {
   );
 }
 
+function canonicalComponentName(name: string): string {
+  return name.replace(/(Demo|Example|Playground)$/, "");
+}
+
 function resolveDemoProps(name: string): Record<string, unknown> {
   const entry = index[name] as RegistryIndexEntry | undefined;
   const direct = entry?.component?.demoProps;
@@ -184,6 +188,7 @@ function resolveLiveCodeEntry(
   if (!componentName) {
     return entry;
   }
+  const canonicalName = canonicalComponentName(componentName);
 
   for (const dependency of entry?.registryDependencies ?? []) {
     const dependencyName = dependency.replace(/^@soralabs\//, "");
@@ -191,8 +196,8 @@ function resolveLiveCodeEntry(
       | RegistryIndexEntry
       | undefined;
     if (
-      Object.keys(dependencyEntry?.component?.demoProps ?? {}).includes(
-        componentName
+      Object.keys(dependencyEntry?.component?.demoProps ?? {}).some(
+        (key) => canonicalComponentName(key) === canonicalName
       )
     ) {
       return dependencyEntry;
@@ -257,8 +262,21 @@ export function ComponentPreview({
       return null;
     }
 
+    const usesDemoEntry = entry !== index[name];
+    const dependencyProps = (entry.component?.demoProps ?? {}) as Record<
+      string,
+      unknown
+    >;
+    const defaults = usesDemoEntry
+      ? (extractPropsForCodegen(dependencyProps, dependencyProps)?.props ?? {})
+      : {};
+
     return generateUsageExampleCode({
       ...props,
+      componentName: usesDemoEntry
+        ? canonicalComponentName(props.componentName)
+        : props.componentName,
+      props: { ...defaults, ...props.props },
       importPath: installImportPathFromTarget(target),
     });
   }, [componentProps, demoPropsConfig, name]);
