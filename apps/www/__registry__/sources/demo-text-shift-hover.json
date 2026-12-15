@@ -1,0 +1,12 @@
+{
+  "name": "demo-text-shift-hover",
+  "code": "\"use client\";\n\nimport { TextShiftHover } from \"@/components/sora-ui/texts/text-shift-hover\";\n\nexport default function TextShiftHoverExample() {\n  return (\n    <TextShiftHover\n      children={\"Start a project\"}\n      duration={0.7}\n      stagger={0.03}\n    />\n  );\n}\n",
+  "files": [
+    {
+      "path": "registry/demo/primitives/texts/text-shift-hover/index.tsx",
+      "type": "registry:ui",
+      "target": "components/sora-ui/demo/texts/text-shift-hover.tsx",
+      "content": "\"use client\";\n\nimport { TextShiftHover } from \"@/components/sora-ui/texts/text-shift-hover\";\n\nexport default function TextShiftHoverExample() {\n  return (\n    <TextShiftHover\n      children={\"Start a project\"}\n      duration={0.7}\n      stagger={0.03}\n    />\n  );\n}\n"
+    }
+  ]
+}

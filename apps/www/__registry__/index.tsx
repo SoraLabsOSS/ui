@@ -3608,6 +3608,69 @@ export const index: Record<string, any> = {
     })(),
     command: "@soralabs/text-scramble",
   },
+  "text-shift-hover": {
+    name: "text-shift-hover",
+    description:
+      "Per-character horizontal slide-and-swap on hover — letters exit right, re-enter from the left with a stagger, powered by Motion.",
+    type: "registry:ui",
+    dependencies: ["motion"],
+    devDependencies: undefined,
+    registryDependencies: ["utils"],
+    files: [
+      {
+        path: "registry/primitives/texts/text-shift-hover/index.tsx",
+        type: "registry:ui",
+        target: "components/sora-ui/texts/text-shift-hover.tsx",
+      },
+    ],
+    fileGroups: null,
+    hasSource: true,
+    keywords: [],
+    releaseDate: null,
+    inspiration: null,
+    component: (function component() {
+      const LazyComp = React.lazy(async () => {
+        const mod =
+          await import("@/registry/primitives/texts/text-shift-hover/index.tsx");
+        const demoProps = {
+          TextShiftHover: {
+            children: { value: "Start a project" },
+            duration: { value: 0.7, min: 0.2, max: 1.5, step: 0.1 },
+            stagger: { value: 0.03, min: 0, max: 0.1, step: 0.01 },
+          },
+        };
+        const demoExportName = Object.keys(demoProps)[0];
+        const pascalExportName = Object.keys(mod).find(
+          (key) => typeof mod[key] === "function" && PASCAL_CASE_RE.test(key)
+        );
+        const functionExportName = Object.keys(mod).find(
+          (key) => typeof mod[key] === "function"
+        );
+        const Comp =
+          mod.default ||
+          (demoExportName ? mod[demoExportName] : undefined) ||
+          (pascalExportName ? mod[pascalExportName] : undefined) ||
+          (functionExportName ? mod[functionExportName] : undefined);
+        if (mod.animations) {
+          (LazyComp as any).animations = mod.animations;
+        }
+        if (mod.supportedStaticAnimations) {
+          (LazyComp as any).supportedStaticAnimations =
+            mod.supportedStaticAnimations;
+        }
+        return { default: Comp };
+      });
+      LazyComp.demoProps = {
+        TextShiftHover: {
+          children: { value: "Start a project" },
+          duration: { value: 0.7, min: 0.2, max: 1.5, step: 0.1 },
+          stagger: { value: 0.03, min: 0, max: 0.1, step: 0.01 },
+        },
+      };
+      return LazyComp;
+    })(),
+    command: "@soralabs/text-shift-hover",
+  },
   typer: {
     name: "typer",
     description:
@@ -10964,6 +11027,28 @@ export const index: Record<string, any> = {
     inspiration: null,
     component: null,
     command: "@soralabs/demo-text-scramble",
+  },
+  "demo-text-shift-hover": {
+    name: "demo-text-shift-hover",
+    description: "Usage example for text-shift-hover.",
+    type: "registry:ui",
+    dependencies: ["motion"],
+    devDependencies: undefined,
+    registryDependencies: ["text-shift-hover"],
+    files: [
+      {
+        path: "registry/demo/primitives/texts/text-shift-hover/index.tsx",
+        type: "registry:ui",
+        target: "components/sora-ui/demo/texts/text-shift-hover.tsx",
+      },
+    ],
+    fileGroups: null,
+    hasSource: true,
+    keywords: [],
+    releaseDate: null,
+    inspiration: null,
+    component: null,
+    command: "@soralabs/demo-text-shift-hover",
   },
   "demo-base-button": {
     name: "demo-base-button",

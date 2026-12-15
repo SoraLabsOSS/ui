@@ -1916,6 +1916,42 @@
       }
     },
     {
+      "name": "text-shift-hover",
+      "type": "registry:ui",
+      "title": "Text Shift Hover",
+      "description": "Per-character horizontal slide-and-swap on hover — letters exit right, re-enter from the left with a stagger, powered by Motion.",
+      "dependencies": ["motion"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/primitives/texts/text-shift-hover/index.tsx",
+          "type": "registry:ui",
+          "target": "components/sora-ui/texts/text-shift-hover.tsx"
+        }
+      ],
+      "meta": {
+        "demoProps": {
+          "TextShiftHover": {
+            "children": {
+              "value": "Start a project"
+            },
+            "duration": {
+              "value": 0.7,
+              "min": 0.2,
+              "max": 1.5,
+              "step": 0.1
+            },
+            "stagger": {
+              "value": 0.03,
+              "min": 0,
+              "max": 0.1,
+              "step": 0.01
+            }
+          }
+        }
+      }
+    },
+    {
       "name": "typer",
       "type": "registry:ui",
       "title": "Typer",

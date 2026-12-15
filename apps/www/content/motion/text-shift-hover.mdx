@@ -1,0 +1,68 @@
+---
+title: Text Shift Hover
+description: Per-character horizontal slide-and-swap on hover — letters exit right, re-enter from the left with a stagger, powered by Motion.
+---
+
+<ComponentPreview
+  name="text-shift-hover"
+  description="Hover the text — each letter slides out to the right and back in from the left."
+/>
+
+## Installation
+
+<ComponentInstallation name="text-shift-hover" />
+
+## Usage
+
+```tsx
+import { TextShiftHover } from "@/components/sora-ui/texts/text-shift-hover";
+
+export function Example() {
+  return <TextShiftHover>Start a project</TextShiftHover>;
+}
+```
+
+### Timing
+
+`duration` controls each letter's slide (seconds, default `0.7`). `stagger` is the delay between adjacent letters (seconds, default `0.03`). The total stagger spread is capped at `0.35s`, so long labels keep their rhythm instead of trailing off.
+
+```tsx
+<TextShiftHover duration={0.45} stagger={0.02}>
+  Faster swap
+</TextShiftHover>
+```
+
+## Props
+
+<TypeTable
+  type={{
+    children: {
+      description:
+        "Text to render. Each character becomes an independently animated glyph.",
+      type: "string",
+    },
+    duration: {
+      description: "Slide duration per letter in seconds.",
+      type: "number",
+      default: "0.7",
+    },
+    stagger: {
+      description:
+        "Delay between adjacent letters in seconds; total spread capped at 0.35s.",
+      type: "number",
+      default: "0.03",
+    },
+    className: {
+      description: "Additional class names merged onto the root span.",
+      type: "string",
+    },
+    ref: {
+      description: "Ref forwarded to the root span.",
+      type: "Ref<HTMLSpanElement>",
+    },
+  }}
+/>
+
+## Accessibility
+
+The animated glyphs are `aria-hidden`; the label is exposed once as screen-reader-only text, so assistive tech announces the whole word instead of individual letters. Hover and keyboard focus both trigger the effect. Under reduced motion the slide is skipped and the text stays still.

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "text-shift-hover",
+  "title": "Text Shift Hover",
+  "description": "Per-character horizontal slide-and-swap on hover — letters exit right, re-enter from the left with a stagger, powered by Motion.",
+  "dependencies": ["motion"],
+  "registryDependencies": ["utils"],
+  "files": [
+    {
+      "path": "registry/primitives/texts/text-shift-hover/index.tsx",
+      "content": "\"use client\";\n\n/**\n * Text shift hover — per-character horizontal slide-and-swap.\n * Each letter exits to the right, jumps to the left edge, and slides back in\n * with a stagger. No underline or other decoration is included.\n */\n\nimport { cn } from \"@/lib/utils\";\nimport {\n  animate,\n  stagger as staggerDelay,\n  useReducedMotion,\n} from \"motion/react\";\nimport { forwardRef, useCallback, useRef } from \"react\";\nimport type { HTMLAttributes } from \"react\";\n\nconst NBSP = \"\\u00A0\";\n\nconst SHIFT_EASING = [\n  [0.33, 1, 0.68, 1],\n  \"linear\",\n  [0.33, 1, 0.68, 1],\n] as const;\n\nexport type TextShiftHoverProps = Omit<\n  HTMLAttributes<HTMLSpanElement>,\n  \"children\"\n> & {\n  /** Text to render. Each character becomes an independently animated glyph. */\n  children: string;\n  /** Slide duration in seconds.\n   * @default 0.7\n   */\n  duration?: number;\n  /** Delay between adjacent letters in seconds. Total spread is capped at 0.35s.\n   * @default 0.03\n   */\n  stagger?: number;\n};\n\nexport const TextShiftHover = forwardRef<HTMLSpanElement, TextShiftHoverProps>(\n  ({ children, className, duration = 0.7, stagger = 0.03, ...props }, ref) => {\n    const reduced = useReducedMotion();\n    const rootRef = useRef<HTMLSpanElement | null>(null);\n\n    const setRef = useCallback(\n      (node: HTMLSpanElement | null) => {\n        rootRef.current = node;\n        if (typeof ref === \"function\") {\n          ref(node);\n        } else if (ref) {\n          ref.current = node;\n        }\n      },\n      [ref]\n    );\n\n    const play = useCallback(() => {\n      const root = rootRef.current;\n      if (reduced || !root) {\n        return;\n      }\n\n      const letters = root.querySelectorAll<HTMLElement>(\"[data-shift-letter]\");\n      if (letters.length === 0) {\n        return;\n      }\n\n      const step =\n        letters.length > 1 ? Math.min(stagger, 0.35 / (letters.length - 1)) : 0;\n\n      animate(\n        letters,\n        { x: [\"0%\", \"105%\", \"-105%\", \"0%\"] },\n        {\n          duration,\n          times: [0, 0.4, 0.4, 1],\n          ease: [...SHIFT_EASING],\n          delay: staggerDelay(step),\n        }\n      );\n    }, [duration, reduced, stagger]);\n\n    return (\n      <span\n        ref={setRef}\n        className={cn(\n          \"relative inline-block overflow-hidden align-top whitespace-nowrap\",\n          className\n        )}\n        onFocus={play}\n        onMouseEnter={play}\n        {...props}\n      >\n        <span className=\"sr-only\">{children}</span>\n        <span aria-hidden=\"true\">\n          {Array.from(children, (char, index) => (\n            <span\n              key={index}\n              className=\"inline-block overflow-hidden align-top\"\n            >\n              <span className=\"inline-block\" data-shift-letter=\"\">\n                {char === \" \" ? NBSP : char}\n              </span>\n            </span>\n          ))}\n        </span>\n      </span>\n    );\n  }\n);\n\nTextShiftHover.displayName = \"TextShiftHover\";\n",
+      "type": "registry:ui",
+      "target": "components/sora-ui/texts/text-shift-hover.tsx"
+    }
+  ],
+  "meta": {
+    "demoProps": {
+      "TextShiftHover": {
+        "children": {
+          "value": "Start a project"
+        },
+        "duration": {
+          "value": 0.7,
+          "min": 0.2,
+          "max": 1.5,
+          "step": 0.1
+        },
+        "stagger": {
+          "value": 0.03,
+          "min": 0,
+          "max": 0.1,
+          "step": 0.01
+        }
+      }
+    }
+  },
+  "type": "registry:ui"
+}

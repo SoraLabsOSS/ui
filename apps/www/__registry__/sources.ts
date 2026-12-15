@@ -63,6 +63,7 @@ export const sourceLoaders: Record<string, () => Promise<any>> = {
   "text-reveal-mask": () => import("./sources/text-reveal-mask.json"),
   "text-roll": () => import("./sources/text-roll.json"),
   "text-scramble": () => import("./sources/text-scramble.json"),
+  "text-shift-hover": () => import("./sources/text-shift-hover.json"),
   typer: () => import("./sources/typer.json"),
   "base-accordion": () => import("./sources/base-accordion.json"),
   "base-alert-dialog": () => import("./sources/base-alert-dialog.json"),
@@ -250,6 +251,7 @@ export const sourceLoaders: Record<string, () => Promise<any>> = {
   "demo-text-reveal-block": () =>
     import("./sources/demo-text-reveal-block.json"),
   "demo-text-scramble": () => import("./sources/demo-text-scramble.json"),
+  "demo-text-shift-hover": () => import("./sources/demo-text-shift-hover.json"),
   "demo-base-button": () => import("./sources/demo-base-button.json"),
   "demo-base-checkbox": () => import("./sources/demo-base-checkbox.json"),
   "demo-base-input": () => import("./sources/demo-base-input.json"),
