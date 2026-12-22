@@ -4,6 +4,7 @@ import {
   createUIMessageStreamResponse,
 } from "ai";
 import type { ModelMessage, UIMessageStreamWriter } from "ai";
+import { checkBotId } from "botid/server";
 
 import { env } from "@/env";
 import { plainSourceTitle } from "@/lib/plain-text";
@@ -237,6 +238,11 @@ async function pipeCfChatStream(
 }
 
 export async function POST(req: Request) {
+  const { isBot } = await checkBotId();
+  if (isBot) {
+    return Response.json({ error: "Access denied" }, { status: 403 });
+  }
+
   const reqJson = await req.json();
   const uiMessages = (reqJson.messages ?? []) as ChatUIMessage[];
   const messages = await convertToModelMessages<ChatUIMessage>(uiMessages, {
