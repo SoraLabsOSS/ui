@@ -8,7 +8,6 @@ import { Suspense } from "react";
 import { AlreadySignedIn } from "@/components/auth/already-signed-in";
 import { AuthPageShell } from "@/components/auth/auth-page-shell";
 import { GoogleOneTap } from "@/components/auth/google-one-tap";
-import { SignInSplitShell } from "@/components/auth/sign-in-split-shell";
 import { isDatabaseConfigured } from "@/env";
 
 import AuthLoading from "./loading";
@@ -47,16 +46,18 @@ async function AuthPageContent({
 
   if (isSignIn) {
     return (
-      <SignInSplitShell>
-        <GoogleOneTap />
-        <Auth
-          description="Sign in below to access your account and saved components."
-          path={path}
-          socialPosition="top"
-          title="Welcome to Sora UI"
-          variant="page"
-        />
-      </SignInSplitShell>
+      <AuthPageShell>
+        <div className="w-full max-w-[460px]">
+          <GoogleOneTap />
+          <Auth
+            description="Sign in below to access your account and saved components."
+            path={path}
+            socialPosition="top"
+            title="Welcome to Sora UI"
+            variant="page"
+          />
+        </div>
+      </AuthPageShell>
     );
   }
 

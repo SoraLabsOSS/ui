@@ -42,3 +42,4 @@ sandbox
 .claude/settings.local.json
 
 graphify-out/
+.vercel
