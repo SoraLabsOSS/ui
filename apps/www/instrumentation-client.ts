@@ -9,7 +9,11 @@ import { env } from "@/env";
 import { SENTRY_ENABLED, SENTRY_TRACES_SAMPLE_RATE } from "@/lib/sentry-rate";
 
 initBotId({
-  protect: [{ path: "/api/chat", method: "POST" }],
+  protect: [
+    { path: "/api/auth/sign-in/social", method: "POST" },
+    { path: "/api/auth/one-tap/callback", method: "POST" },
+    { path: "/api/chat", method: "POST" },
+  ],
 });
 
 init({
