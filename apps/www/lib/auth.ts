@@ -2,8 +2,7 @@ import { dash, sentinel } from "@better-auth/infra";
 import { db } from "@workspace/db";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { betterAuth } from "better-auth/minimal";
-import { captcha, lastLoginMethod, oneTap, openAPI } from "better-auth/plugins";
-import { checkBotId } from "botid/server";
+import { lastLoginMethod, oneTap, openAPI } from "better-auth/plugins";
 
 import {
   env,
@@ -156,11 +155,6 @@ export const auth = betterAuth({
     dash(),
     ...(googleAuthConfigured ? [oneTap()] : []),
     lastLoginMethod(),
-    captcha({
-      provider: "vercel-botid",
-      checkBotId,
-      endpoints: ["/sign-in/social", "/one-tap/callback"],
-    }),
     ...(sentinelConfigured
       ? [
           sentinel({
